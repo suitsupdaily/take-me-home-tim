@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Take Me Home Tim Academy V5</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#10251b">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="updateBanner" class="update-banner hidden">
+    <span>New version available.</span>
+    <button id="updateNow">Update now</button>
+  </div>
+  <header class="topbar">
+    <div class="brand"><div class="logo">🏡</div><div><strong>Take Me Home Tim</strong><span>Real Estate Success Platform</span></div></div>
+    <button id="installBtn" class="ghost hidden">Install</button>
+  </header>
+  <main class="shell">
+    <section class="hero card">
+      <div><p class="eyebrow">Version 5</p><h1>Your Adaptive Iowa Real Estate Academy</h1><p>Podcast lessons, smart quizzes, mastery tracking, study streaks, and a daily plan that shifts based on your results.</p></div>
+      <div class="score-ring"><span id="masteryBig">0%</span><small>Mastery</small></div>
+    </section>
+
+    <section class="stats">
+      <article class="card"><b id="streak">0</b><span>Study streak</span></article>
+      <article class="card"><b id="xp">0</b><span>XP earned</span></article>
+      <article class="card"><b id="rank">Prospect</b><span>Current rank</span></article>
+      <article class="card"><b id="weakTopic">Start Unit 1</b><span>Focus area</span></article>
+    </section>
+
+    <section class="layout">
+      <aside class="card sidebar">
+        <h2>Course Map</h2>
+        <div id="unitList" class="unit-list"></div>
+      </aside>
+
+      <section class="mainpanel">
+        <article class="card daily">
+          <p class="eyebrow">Today’s Adaptive Plan</p>
+          <h2 id="dailyTitle">Start strong</h2>
+          <p id="dailyPlan"></p>
+          <button id="startRecommended">Start Recommended Unit</button>
+        </article>
+
+        <article class="card player">
+          <p class="eyebrow" id="unitLabel">Unit</p>
+          <h2 id="unitTitle"></h2>
+          <p id="unitTheme"></p>
+          <div class="controls">
+            <button id="playBtn">▶ Play</button><button id="pauseBtn" class="secondary">⏸ Pause</button><button id="stopBtn" class="secondary">■ Stop</button>
+            <button id="backBtn" class="secondary">-15s</button><button id="forwardBtn" class="secondary">+15s</button>
+          </div>
+          <label>Lesson timeline <input id="audioSeek" type="range" min="0" max="100" value="0"></label>
+          <div class="mini"><span id="audioStatus">Ready</span><span id="voiceName"></span></div>
+          <label>Speed <input id="rate" type="range" min="0.75" max="1.5" step="0.05" value="1"></label>
+          <div class="toggles"><label><input type="checkbox" id="keepAwake" checked> Keep screen awake while playing</label><label><input type="checkbox" id="autoAdvance" checked> Auto-advance lesson sections</label></div>
+        </article>
+
+        <section class="tabs card">
+          <nav><button data-tab="lesson" class="active">Lesson</button><button data-tab="notes">Notes</button><button data-tab="flashcards">Flashcards</button><button data-tab="quiz">Quiz</button><button data-tab="coach">Coach</button></nav>
+          <div id="lesson" class="tab active"><p id="podcastText"></p></div>
+          <div id="notes" class="tab"><ul id="notesList"></ul><h3>Memory Tricks</h3><ul id="memoryList"></ul></div>
+          <div id="flashcards" class="tab"><div id="flashcard" class="flashcard"></div><button id="flipCard">Flip Card</button><button id="nextCard" class="secondary">Next</button></div>
+          <div id="quiz" class="tab"><div id="quizBox"></div><button id="checkQuiz">Check Answers</button><p id="quizResult"></p></div>
+          <div id="coach" class="tab"><h3>AI-style Coach</h3><p id="coachText"></p><button id="markComplete">Mark lesson complete</button><button id="resetBtn" class="danger">Reset all progress</button></div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
